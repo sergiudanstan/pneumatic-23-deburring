@@ -1,0 +1,12 @@
+partdown 3
+part "Piesă debavurată (5)" {
+  material "6061-T6"
+  color "#d3d5d6"
+  made by cast then machine
+
+  param thick = 14 mm in 12..16 mm "Grosime"
+  sketch plan on xy { outline = (circle(d: 90 mm) + rect(130 mm, 30 mm, center: [20 mm, 0]) + rect(30 mm, 124 mm)) - circle(d: 36 mm) }
+  body = extrude(plan, thick)
+  soft = fillet(edges(body.top), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

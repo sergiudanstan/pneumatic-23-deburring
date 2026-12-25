@@ -1,0 +1,15 @@
+partdown 3
+part "Prehensor paralel (4)" {
+  material "7075-T6"
+  color "#6d7780"
+  bought
+
+  param width = 58 mm in 50..60 mm "Lățime"
+  sketch plan on xy(712 mm) { outline = rect(70 mm, width, center: [140 mm, 0], corner: 4 mm) }
+  body = extrude(plan, 50 mm)
+  sketch slot_plan on body.left { outline = rect(width + 10 mm, 14 mm, center: [0, 737 mm]) }
+  slot_cut = cut(slot_plan, depth: 26 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame open_a = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame open_b = place(origin: [0, 0, 0], z: [0, -1, 0], x: [-1, 0, 0])
+}

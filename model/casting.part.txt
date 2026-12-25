@@ -1,0 +1,15 @@
+partdown 3
+part "Piesă turnată cu bavură (5)" {
+  material "6061-T6"
+  color "#b9b6ad"
+  made by cast
+
+  param thick = 14 mm in 12..16 mm "Grosime"
+  sketch plan on xy { outline = (circle(d: 90 mm) + rect(130 mm, 30 mm, center: [20 mm, 0]) + rect(30 mm, 124 mm)) - circle(d: 36 mm) }
+  body = extrude(plan, thick)
+  soft = fillet(edges(body.top), 1.5 mm)
+  // Burr left at the mould's parting line
+  sketch burr_plan on xy { outline = (circle(d: 98 mm) + rect(112 mm, 38 mm, center: [-13 mm, 0]) + rect(38 mm, 132 mm)) - circle(d: 36 mm) }
+  burr = extrude(burr_plan, 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

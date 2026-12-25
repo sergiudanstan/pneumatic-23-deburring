@@ -1,0 +1,27 @@
+partdown 3
+part "Presă (1)" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#d5d9d6"
+  made by machine then coat
+
+  param daylight = 270 mm in 260..300 mm "Deschidere"
+  // Table block
+  sketch base_plan on xy { outline = rect(360 mm, 440 mm, center: [0, 40 mm], corner: 14 mm) }
+  base = extrude(base_plan, 700 mm)
+  // Column behind the tool
+  sketch column_plan on xy(699 mm) { outline = rect(360 mm, 160 mm, center: [0, 180 mm], corner: 14 mm) }
+  column = extrude(column_plan, daylight + 260 mm)
+  sketch head_plan on xy(700 mm + daylight) { outline = rect(360 mm, 440 mm, center: [0, 40 mm], corner: 14 mm) }
+  head = extrude(head_plan, 280 mm)
+  // Drop shaft and front outlet for finished castings
+  sketch shaft_plan on xy(700 mm) { outline = rect(170 mm, 150 mm, center: [10 mm, 0]) }
+  shaft = cut(shaft_plan, depth: 380 mm)
+  sketch outlet_plan on base.front { outline = rect(182 mm, 250 mm, center: [10 mm, 445 mm], corner: 8 mm) }
+  outlet = cut(outlet_plan, depth: 230 mm)
+  sketch ram_plan on xy(900 mm + daylight) { outline = circle(d: 70.6 mm) }
+  ram_bore = cut(ram_plan, depth: 230 mm)
+  sketch panel_plan on head.front { outline = rect(200 mm, 110 mm, center: [0, 1130 mm], corner: 6 mm) }
+  panel = extrude(panel_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

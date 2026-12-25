@@ -1,0 +1,13 @@
+partdown 3
+part "Placă de tăiere (3)" {
+  material "4140 steel"
+  color "#8a949c"
+  made by machine then heat_treat
+
+  param thick = 30 mm in 25..35 mm "Grosime"
+  // Opening follows the casting, one millimetre larger
+  sketch plan on xy(700 mm) { outline = rect(214 mm, 194 mm, center: [15 mm, 0], corner: 8 mm) - (circle(d: 92 mm) + rect(132 mm, 32 mm, center: [20 mm, 0]) + rect(32 mm, 126 mm)) - rect(60 mm, 64 mm, center: [115 mm, 0]) }
+  plate = extrude(plan, thick)
+  bolts = hole(plate.top, at: grid(center: [15 mm, 0], count: [2, 2], step: [184 mm, 168 mm]), d: 13 mm, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

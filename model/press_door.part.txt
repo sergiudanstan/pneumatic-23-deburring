@@ -1,0 +1,12 @@
+partdown 3
+part "Capac de vizitare" {
+  material "1018 steel"
+  color "#2f6fa8"
+  made by laser then bend then coat
+
+  param height = 230 mm in 200..240 mm "Înălțime"
+  sketch plan on xz(180 mm) { outline = rect(250 mm, height, center: [0, 160 mm], corner: 10 mm) }
+  panel = extrude(plan, 4 mm)
+  screws = hole(panel.front, at: grid(center: [0, 160 mm], count: [2, 2], step: [226 mm, height - 24 mm]), d: 8 mm, depth: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

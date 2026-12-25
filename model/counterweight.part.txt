@@ -1,0 +1,14 @@
+partdown 3
+part "Contragreutate (9)" {
+  material "1018 steel"
+  color "#30363d"
+  made by saw then coat
+
+  param d = 110 mm in 90..120 mm "Diametru"
+  sketch plan on xy(749 mm) { outline = circle(d: d, center: [540 mm, 0]) }
+  weight = extrude(plan, 55 mm)
+  soft = chamfer(edges(weight.top), 3 mm)
+  sketch bolt_plan on weight.top { outline = circle(d: 24 mm, center: [540 mm, 0]) }
+  bolt = extrude(bolt_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

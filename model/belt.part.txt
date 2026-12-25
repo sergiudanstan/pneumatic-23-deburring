@@ -1,0 +1,15 @@
+partdown 3
+part "Bandă" {
+  material "PU" (density: 1200 kg/m3)
+  color "#3b6b4c"
+  bought
+
+  param width = 180 mm in 160..184 mm "Lățime"
+  sketch loop on yz(430 mm - width / 2) {
+    outer = rect(630 mm, 66 mm, center: [-713 mm, 697 mm]) + circle(d: 66 mm, center: [-1028 mm, 697 mm]) + circle(d: 66 mm, center: [-398 mm, 697 mm])
+    inner = rect(630 mm, 60 mm, center: [-713 mm, 697 mm]) + circle(d: 60 mm, center: [-1028 mm, 697 mm]) + circle(d: 60 mm, center: [-398 mm, 697 mm])
+    outline = outer - inner
+  }
+  belt = extrude(loop, width)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

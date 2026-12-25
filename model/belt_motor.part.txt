@@ -1,0 +1,13 @@
+partdown 3
+part "Motoreductor" {
+  material "Cast iron" (density: 4500 kg/m3)
+  color "#2f6fa8"
+  bought
+
+  param d = 90 mm in 80..100 mm "Diametru"
+  sketch box_plan on yz(542 mm) { outline = rect(96 mm, 96 mm, center: [-1028 mm, 697 mm], corner: 8 mm) }
+  gearbox = extrude(box_plan, 70 mm)
+  sketch motor_plan on yz(611 mm) { outline = circle(d: d, center: [-1028 mm, 697 mm]) - move(spin(rect(3 mm, 8 mm, center: [d / 2, 0]), count: 24), by: [-1028 mm, 697 mm]) }
+  motor = extrude(motor_plan, 130 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

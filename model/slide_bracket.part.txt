@@ -1,0 +1,18 @@
+partdown 3
+part "Colțar de montaj (12)" {
+  material "1018 steel"
+  color "#59697a"
+  made by saw then weld then coat
+
+  param thick = 20 mm in 16..25 mm "Grosime"
+  sketch plate_plan on xy(300 mm) { outline = rect(thick, 170 mm, center: [360 mm, 0], corner: 2 mm) }
+  plate = extrude(plate_plan, 290 mm)
+  sketch arm_plan on xy(320 mm) { outline = rect(171 mm, 100 mm, center: [265.5 mm, 0]) - rect(200 mm, 84 mm, center: [265 mm, 0]) }
+  arm_low = extrude(arm_plan, 60 mm)
+  sketch arm_plan_b on xy(500 mm) { outline = rect(171 mm, 100 mm, center: [265.5 mm, 0]) - rect(200 mm, 84 mm, center: [265 mm, 0]) }
+  arm_high = extrude(arm_plan_b, 60 mm)
+  sketch flange_plan on xy(300 mm) { outline = rect(14 mm, 190 mm, center: [187 mm, 0], corner: 2 mm) }
+  flange = extrude(flange_plan, 290 mm)
+  bolts = hole(flange.right, at: [[-80 mm, 330 mm], [80 mm, 330 mm], [-80 mm, 560 mm], [80 mm, 560 mm]], d: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

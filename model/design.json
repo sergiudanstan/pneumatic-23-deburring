@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T19:00:00Z"
+ },
+ "title": "Debavurare piese turnate",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Mută o piesă și debavureaz-o"
+  },
+  {
+   "title": "Build it",
+   "about": "Ce cumperi și cum montezi"
+  },
+  {
+   "title": "Estimate press",
+   "about": "Estimate: forța de debavurare"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-25T17:40:07.406Z"}
+}

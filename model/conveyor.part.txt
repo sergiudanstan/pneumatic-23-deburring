@@ -1,0 +1,22 @@
+partdown 3
+part "Bandă transportoare (7)" {
+  material "1018 steel"
+  color "#3f4a55"
+  made by saw then weld then coat
+
+  param length = 730 mm in 700..740 mm "Lungime"
+  // Two side rails with cross ties
+  sketch rails_plan on xy(655 mm) { outline = rect(12 mm, length, center: [331 mm, -713 mm]) + rect(12 mm, length, center: [529 mm, -713 mm]) }
+  rails = extrude(rails_plan, 62 mm)
+  sketch axles on yz(540 mm) { outline = circle(d: 19 mm, center: [-398 mm, 697 mm]) + circle(d: 19 mm, center: [-1028 mm, 697 mm]) }
+  axle_holes = cut(axles, depth: 220 mm)
+  sketch tie_plan on xy(669 mm) { outline = repeat(rect(200 mm, 40 mm), at: [[430 mm, -483 mm], [430 mm, -943 mm]]) }
+  ties = extrude(tie_plan, 24 mm)
+  sketch leg_plan on xy(-30 mm) { outline = repeat(rect(40 mm, 40 mm, corner: 3 mm), at: [[331 mm, -483 mm], [529 mm, -483 mm], [331 mm, -943 mm], [529 mm, -943 mm]]) }
+  legs = extrude(leg_plan, 690 mm)
+  sketch foot_plan on xy(-30 mm) { outline = repeat(rect(80 mm, 80 mm, corner: 5 mm), at: [[331 mm, -483 mm], [529 mm, -483 mm], [331 mm, -943 mm], [529 mm, -943 mm]]) }
+  feet = extrude(foot_plan, 8 mm)
+  sketch low_plan on xy(120 mm) { outline = rect(200 mm, 30 mm, center: [430 mm, -483 mm]) + rect(200 mm, 30 mm, center: [430 mm, -943 mm]) }
+  low_ties = extrude(low_plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

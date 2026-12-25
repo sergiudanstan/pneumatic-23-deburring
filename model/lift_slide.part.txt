@@ -1,0 +1,15 @@
+partdown 3
+part "Sanie de ridicare (11)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param height = 250 mm in 220..260 mm "Înălțime"
+  sketch plan on xy(330 mm) { outline = rect(110 mm, 160 mm, center: [425 mm, 0], corner: 5 mm) - circle(d: 20.6 mm, center: [430 mm, -54 mm]) - circle(d: 20.6 mm, center: [430 mm, 54 mm]) - circle(d: 16.6 mm, center: [430 mm, 0]) }
+  body = extrude(plan, height)
+  sketch groove_plan on body.right { grooves = rect(6 mm, height + 10 mm, center: [-22 mm, 455 mm]) + rect(6 mm, height + 10 mm, center: [22 mm, 455 mm]) }
+  grooves = cut(groove_plan, depth: 4 mm)
+  screws = hole(body.right, at: [[-54 mm, 360 mm], [54 mm, 360 mm], [-54 mm, 550 mm], [54 mm, 550 mm]], d: 10 mm, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [430 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

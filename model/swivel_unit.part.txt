@@ -1,0 +1,22 @@
+partdown 3
+part "Unitate de pivotare (10)" {
+  material "6061-T6"
+  color "#d5d9d6"
+  bought
+
+  param length = 270 mm in 240..280 mm "Lungime"
+  sketch section on xz(length / 2) { outline = rect(110 mm, 62 mm, center: [430 mm, 657 mm], corner: 5 mm) - circle(d: 18 mm, center: [405 mm, 657 mm]) - circle(d: 18 mm, center: [455 mm, 657 mm]) }
+  body = extrude(section, length, down: true)
+  sketch cap_a on xz(length / 2 - 34 mm) { outline = rect(112 mm, 64 mm, center: [430 mm, 657 mm], corner: 5 mm) - circle(d: 30 mm, center: [405 mm, 657 mm]) - circle(d: 30 mm, center: [455 mm, 657 mm]) }
+  cap_front = extrude(cap_a, 36 mm)
+  sketch cap_b on xz(-length / 2 - 2 mm) { outline = rect(112 mm, 64 mm, center: [430 mm, 657 mm], corner: 5 mm) - circle(d: 30 mm, center: [405 mm, 657 mm]) - circle(d: 30 mm, center: [455 mm, 657 mm]) }
+  cap_back = extrude(cap_b, 36 mm)
+  // Hydraulic cushioning cylinders set the end positions
+  sketch plugs on xz(length / 2) { outline = circle(d: 20 mm, center: [405 mm, 657 mm]) + circle(d: 20 mm, center: [455 mm, 657 mm]) }
+  cushion_front = extrude(plugs, 16 mm)
+  cushion_core = extrude(plugs, length, down: true)
+  sketch ring_plan on xy(687 mm) { outline = circle(d: 78 mm, center: [430 mm, 0]) }
+  ring = extrude(ring_plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [430 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

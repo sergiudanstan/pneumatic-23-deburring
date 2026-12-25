@@ -1,0 +1,17 @@
+partdown 3
+part "Poanson de debavurare (2)" {
+  material "4140 steel"
+  color "#dfe3e6"
+  made by machine then heat_treat
+
+  param ram_d = 70 mm in 60..70 mm "Diametrul berbecului"
+  sketch ram_plan on xy(900 mm) { outline = circle(d: ram_d) }
+  ram = extrude(ram_plan, 260 mm)
+  sketch block_plan on xy(886 mm) { outline = rect(120 mm, 120 mm, corner: 8 mm) }
+  block = extrude(block_plan, 28 mm)
+  // Punch presses on the casting face inside its outline
+  sketch punch_plan on xy(840 mm) { outline = (circle(d: 82 mm) + rect(64 mm, 24 mm, center: [-12 mm, 0]) + rect(24 mm, 114 mm)) - circle(d: 38 mm) }
+  punch = extrude(punch_plan, 47 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame down = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

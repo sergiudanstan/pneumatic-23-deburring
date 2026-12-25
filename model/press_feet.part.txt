@@ -1,0 +1,13 @@
+partdown 3
+part "Picioare antivibrație" {
+  material "1018 steel"
+  color "#3f4a55"
+  bought
+
+  param d = 90 mm in 80..100 mm "Diametru"
+  sketch plan on xy(-30 mm) { outline = repeat(circle(d: d), at: grid(center: [0, 40 mm], count: [2, 2], step: [250 mm, 330 mm])) }
+  pads = extrude(plan, 20 mm)
+  sketch plate_plan on xy(-11 mm) { outline = rect(340 mm, 420 mm, center: [0, 40 mm], corner: 10 mm) }
+  plate = extrude(plate_plan, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Jgheab de evacuare (6)" {
+  material "304 stainless"
+  color "#b9c0c5"
+  made by laser then bend then weld
+
+  param width = 168 mm in 160..168 mm "Lățime"
+  let low = 330 mm
+  sketch floor_side on yz(10 mm - width / 2) { outline = polygon([[74 mm, 560 mm], [74 mm, 566 mm], [-330 mm, low + 6 mm], [-330 mm, low]]) }
+  slide = extrude(floor_side, width)
+  sketch lip_a on yz(10 mm - width / 2) { outline = polygon([[74 mm, 560 mm], [-330 mm, low], [-330 mm, low + 34 mm], [-150 mm, 472 mm], [74 mm, 562 mm]]) }
+  lip_left = extrude(lip_a, 4 mm)
+  sketch lip_b on yz(6 mm + width / 2) { outline = polygon([[74 mm, 560 mm], [-330 mm, low], [-330 mm, low + 34 mm], [-150 mm, 472 mm], [74 mm, 562 mm]]) }
+  lip_right = extrude(lip_b, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

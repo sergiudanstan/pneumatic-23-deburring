@@ -1,0 +1,17 @@
+partdown 3
+part "Braț pivotant" {
+  material "7075-T6"
+  color "#aeb6bc"
+  made by machine
+
+  param width = 44 mm in 40..50 mm "Lățime"
+  sketch bar_plan on xy(727 mm) { outline = rect(420 mm, width, center: [385 mm, 0], corner: 8 mm) }
+  bar = extrude(bar_plan, 22 mm)
+  sketch hub_plan on xy(695 mm) { outline = circle(d: 54 mm, center: [430 mm, 0]) }
+  hub = extrude(hub_plan, 40 mm)
+  sketch cap_plan on xy(749 mm) { outline = circle(d: 40 mm, center: [430 mm, 0]) }
+  cap = extrude(cap_plan, 6 mm)
+  screws = hole(bar.top, at: [[196 mm, -12 mm], [196 mm, 12 mm], [220 mm, -12 mm], [220 mm, 12 mm]], d: 9 mm, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [430 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

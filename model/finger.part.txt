@@ -1,0 +1,12 @@
+partdown 3
+part "Bac prehensor" {
+  material "4140 steel"
+  color "#dfe3e6"
+  made by machine
+
+  param reach = 62 mm in 50..70 mm "Lungime"
+  sketch plan on xy(731.5 mm) { outline = rect(reach, 9 mm, center: [94 mm, 19.7 mm]) }
+  jaw = extrude(plan, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame open = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

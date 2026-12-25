@@ -1,0 +1,15 @@
+partdown 3
+part "Recipient colector" {
+  material "HDPE"
+  color "#2f6fa8"
+  bought
+
+  param height = 280 mm in 240..300 mm "Înălțime"
+  sketch plan on xy(-30 mm) { outline = rect(330 mm, 260 mm, center: [10 mm, -450 mm], corner: 20 mm) }
+  body = extrude(plan, height)
+  sketch inner on body.top { outline = rect(310 mm, 240 mm, center: [10 mm, -450 mm], corner: 12 mm) }
+  inside = cut(inner, depth: height - 8 mm)
+  sketch rim_plan on xy(height - 48 mm) { outline = rect(350 mm, 280 mm, center: [10 mm, -450 mm], corner: 24 mm) - rect(320 mm, 250 mm, center: [10 mm, -450 mm], corner: 16 mm) }
+  rim = extrude(rim_plan, 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

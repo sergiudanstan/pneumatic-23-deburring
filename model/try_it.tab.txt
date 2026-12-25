@@ -1,0 +1,267 @@
+{
+ "title": "Try it",
+ "about": "Mută o piesă și debavureaz-o",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "loose": [
+   "castings[0]",
+   "castings[1]"
+  ],
+  "hollow": [
+   "press",
+   "aperture_plate",
+   "chute",
+   "bin",
+   "stop",
+   "castings[1]"
+  ],
+  "standIns": {
+   "castings[0]": [
+    {
+     "cylinder": [
+      "88 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ]
+    },
+    {
+     "box": [
+      "128 mm",
+      "28 mm",
+      "14 mm"
+     ],
+     "at": [
+      "20 mm",
+      0,
+      "7 mm"
+     ]
+    },
+    {
+     "box": [
+      "28 mm",
+      "122 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "7 mm"
+     ]
+    }
+   ],
+   "plunger": [],
+   "finger[0]": [],
+   "finger[1]": [],
+   "gripper": [
+    {
+     "box": [
+      "52 mm",
+      "24 mm",
+      "5 mm"
+     ],
+     "at": [
+      "92 mm",
+      0,
+      "747.2 mm"
+     ]
+    }
+   ]
+  }
+ },
+ "joints": {
+  "grip": {
+   "friction": "5 N",
+   "sound": "plain"
+  },
+  "lift": {
+   "friction": "200 N",
+   "sound": "plain"
+  },
+  "swing": {
+   "friction": "5 N·m",
+   "sound": "plain"
+  },
+  "ram": {
+   "friction": "400 N",
+   "sound": "plain"
+  }
+ },
+ "camera": {
+  "from": [
+   "-20 deg",
+   "20 deg"
+  ],
+  "at": [
+   "200 mm",
+   "-200 mm",
+   "690 mm"
+  ],
+  "span": "1550 mm"
+ },
+ "props": {
+  "hold": {
+   "on": "gripper",
+   "at": [
+    "92 mm",
+    0,
+    "752 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "50 mm",
+      "24 mm",
+      "8 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "opacity": 0
+  }
+ },
+ "magnets": {
+  "hold": {
+   "grade": "N52",
+   "field": 0
+  }
+ },
+ "steel": [
+  "castings[1]"
+ ],
+ "scenes": [
+  {
+   "title": "Debavurează",
+   "duration": "7 s",
+   "expect": [],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.1 s",
+     "for": "0.25 s",
+     "drive": "grip",
+     "to": "6 mm",
+     "most": "150 N",
+     "button": "Debavurează",
+     "restarts": true
+    },
+    {
+     "t": "0.1 s",
+     "for": "0.1 s",
+     "carry": "castings[0]",
+     "to": [
+      0,
+      0,
+      "730.2 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "2.3 s"
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "70 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "1.1 s",
+     "for": "1.1 s",
+     "drive": "swing",
+     "to": "90 deg",
+     "most": "150 N·m"
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.6 s",
+     "drive": "ram",
+     "to": "95 mm",
+     "most": "3000 N"
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "2.55 s",
+     "for": "0.35 s",
+     "drive": "ram",
+     "to": "150 mm",
+     "most": "3000 N"
+    },
+    {
+     "t": "2.55 s",
+     "for": "0.35 s",
+     "carry": "castings[0]",
+     "to": [
+      0,
+      0,
+      "672 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "2.85 s",
+     "for": "0.3 s",
+     "drive": "grip",
+     "to": "0 mm",
+     "most": "150 N",
+     "hold": "4 s"
+    },
+    {
+     "t": "3.15 s",
+     "for": "0.05 s",
+     "change": "hold",
+     "field": 1
+    },
+    {
+     "t": "6.35 s",
+     "for": "0.05 s",
+     "change": "hold",
+     "field": 0
+    },
+    {
+     "t": "3.1 s",
+     "for": "0.7 s",
+     "drive": "ram",
+     "to": "0 mm",
+     "most": "3000 N"
+    },
+    {
+     "t": "3.4 s",
+     "for": "0.8 s",
+     "drive": "lift",
+     "to": "70 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.3 s",
+     "drive": "swing",
+     "to": "0 deg",
+     "most": "150 N·m"
+    },
+    {
+     "t": "5.7 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    }
+   ]
+  }
+ ]
+}
